@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday, Brother! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --cream:    #FFF8EE;
+  --warm:     #FF6B6B;
+  --gold:     #FFD93D;
+  --mint:     #6BCB77;
+  --sky:      #4D96FF;
+  --pink:     #FF6FC8;
+  --lavender: #C77DFF;
+  --peach:    #FFB347;
+  --white:    #FFFFFF;
+  --dark:     #3C2820;
+}
+
+html, body {
+  width:100%; height:100%;
+  overflow:hidden;
+  background: var(--cream);
+  font-family: 'Nunito', sans-serif;
+  cursor: default;
+  user-select: none;
+}
+
+/* ── Canvas (full page) ── */
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* ── Content layer ── */
+#content {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ── Card ── */
+.card {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 36px;
+  padding: 44px 52px 40px;
+  text-align: center;
+  max-width: 540px;
+  width: 90vw;
+  box-shadow:
+    0 0 0 3px rgba(255,215,61,0.6),
+    0 6px 0 3px rgba(255,107,107,0.3),
+    0 24px 80px rgba(0,0,0,0.13);
+  pointer-events: all;
+
+  /* entrance */
+  animation: cardIn 1s cubic-bezier(0.34,1.56,0.64,1) both 0.2s;
+}
+
+@keyframes cardIn {
+  from { transform: scale(0.4) rotate(-8deg) translateY(60px); opacity:0; }
+  to   { transform: scale(1)   rotate(0deg)  translateY(0);    opacity:1; }
+}
+
+/* ── Cake emoji ── */
+.cake-wrap {
+  font-size: clamp(72px, 14vw, 110px);
+  line-height: 1;
+  display: block;
+  margin-bottom: 6px;
+  animation: cakeBounce 1.2s cubic-bezier(0.34,1.56,0.64,1) both 0.7s;
+  filter: drop-shadow(0 8px 20px rgba(255,107,107,0.35));
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.cake-wrap:hover { transform: scale(1.08) rotate(-3deg); }
+.cake-wrap:active{ transform: scale(0.93); }
+
+@keyframes cakeBounce {
+  0%   { transform: scale(0) translateY(40px); opacity:0; }
+  65%  { transform: scale(1.12) translateY(-8px); opacity:1; }
+  82%  { transform: scale(0.96) translateY(2px); }
+  100% { transform: scale(1) translateY(0); opacity:1; }
+}
+
+/* ── Headings ── */
+.title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--warm);
+  text-shadow: 4px 4px 0 var(--gold), 7px 7px 0 rgba(255,107,107,0.18);
+  line-height: 1.1;
+  animation: slideUp 0.75s ease both 1.2s;
+}
+.subtitle {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--lavender);
+  text-shadow: 3px 3px 0 var(--pink);
+  margin: 6px 0 18px;
+  animation: slideUp 0.75s ease both 1.45s;
+}
+
+@keyframes slideUp {
+  from { opacity:0; transform: translateY(22px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* ── Heart row ── */
+.hearts {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+.hearts span {
+  display: inline-block;
+  animation: heartPop 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+.hearts span:hover { transform: scale(1.5) rotate(10deg); }
+.hearts span:nth-child(1){ animation-delay:1.7s; }
+.hearts span:nth-child(2){ animation-delay:1.85s; }
+.hearts span:nth-child(3){ animation-delay:2.0s; }
+.hearts span:nth-child(4){ animation-delay:2.15s; }
+.hearts span:nth-child(5){ animation-delay:2.3s; }
+
+@keyframes heartPop {
+  0%   { transform: scale(0) rotate(-20deg); opacity:0; }
+  60%  { transform: scale(1.5) rotate(8deg);  opacity:1; }
+  100% { transform: scale(1)   rotate(0);     opacity:1; }
+}
+
+/* ── Message ── */
+.message {
+  font-size: clamp(0.88rem, 2.2vw, 1.05rem);
+  color: #666;
+  line-height: 1.75;
+  animation: slideUp 0.75s ease both 2.0s;
+  margin-bottom: 28px;
+}
+.message strong { color: var(--warm); font-weight: 800; }
+
+/* ── Wish button ── */
+.wish-btn {
+  background: linear-gradient(135deg, var(--warm), var(--pink));
+  color: var(--white);
+  border: none;
+  padding: 14px 38px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255,107,107,0.42);
+  letter-spacing: 0.4px;
+  animation: slideUp 0.75s ease both 2.3s;
+  transition: transform 0.2s, box-shadow 0.2s;
+  pointer-events: all;
+}
+.wish-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 14px 36px rgba(255,107,107,0.52);
+}
+.wish-btn:active { transform: scale(0.95); }
+
+/* ── Click-burst sparkles (DOM) ── */
+.sparkle-dom {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 1.4rem;
+  animation: domBurst 0.95s ease forwards;
+}
+@keyframes domBurst {
+  0%   { opacity:1; transform: translate(0,0) scale(1) rotate(0deg); }
+  100% { opacity:0; transform: translate(var(--tx,0px), var(--ty,-90px)) scale(0.2) rotate(480deg); }
+}
+
+/* ── Hint text ── */
+.hint {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.82rem;
+  color: rgba(180,120,160,0.8);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  z-index: 20;
+  animation: fadeHint 4s ease 2.5s both;
+  white-space: nowrap;
+}
+@keyframes fadeHint {
+  0%,100% { opacity:0; }
+  30%,70% { opacity:1; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div id="content">
+  <div class="card">
+    <span class="cake-wrap" id="cake" title="Click me!">🎂</span>
+
+    <div class="title">Happy Birthday,</div>
+    <div class="subtitle">Dear Brother! 🎉</div>
+
+    <div class="hearts">
+      <span title="click me!">❤️</span>
+      <span>🧡</span>
+      <span>💛</span>
+      <span>💚</span>
+      <span>💜</span>
+    </div>
+
+    <p class="message">
+      Today is all about <strong>YOU</strong> — the person who makes
+      every ordinary day feel like an adventure. 🌟<br><br>
+      Wishing you a year filled with laughter, love, and every
+      happiness you so richly deserve. Here's to you! 🥳
+    </p>
+
+    <button class="wish-btn" id="wishBtn">✨ Send a Birthday Wish! ✨</button>
+  </div>
+</div>
+
+<div class="hint">✨ Click anywhere for magic ✨</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   CANVAS ANIMATION ENGINE
+   Layers (back → front):
+   1. Warm gradient sky
+   2. Twinkling stars
+   3. Shooting stars
+   4. Rainbow arc
+   5. Floating balloons
+   6. Floating hearts
+   7. Confetti rain
+   ═══════════════════════════════════════════ */
+
+const canvas = document.getElementById('bgCanvas');
+const ctx    = canvas.getContext('2d');
+let W, H, t = 0;
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// ── Palette ──
+const COLS = {
+  warm:     [255,107,107],
+  gold:     [255,217, 61],
+  mint:     [107,203,119],
+  sky:      [ 77,150,255],
+  pink:     [255,111,200],
+  lav:      [200,120,255],
+  peach:    [255,179, 71],
+};
+const PALETTE = Object.values(COLS);
+function rc() { return PALETTE[Math.floor(Math.random()*PALETTE.length)]; }
+function rgba(c, a) { return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+
+// ── Stars ──
+const STARS = Array.from({length:60}, ()=>({
+  x: Math.random(),
+  y: Math.random()*0.6,
+  r: 1.2 + Math.random()*3,
+  phase: Math.random()*Math.PI*2,
+  speed: 0.02 + Math.random()*0.04,
+}));
+
+function drawStars() {
+  STARS.forEach(s => {
+    const a = 0.3 + 0.65 * (0.5 + 0.5*Math.sin(t*s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2);
+    ctx.fillStyle = rgba(COLS.gold, a);
+    ctx.fill();
+  });
+}
+
+// ── Shooting stars ──
+const SHOOTS = Array.from({length:4}, (_, i)=>({
+  active: false,
+  timer: Math.random()*300 + i*120,
+  x:0, y:0, len:0, vx:0, vy:0, a:0,
+}));
+
+function updateShoots() {
+  SHOOTS.forEach(s => {
+    if (!s.active) {
+      s.timer--;
+      if (s.timer <= 0) {
+        s.active = true;
+        s.x  = Math.random()*W*0.6;
+        s.y  = Math.random()*H*0.3;
+        const ang = Math.PI/6 + Math.random()*Math.PI/8;
+        const spd = 8 + Math.random()*6;
+        s.vx = Math.cos(ang)*spd;
+        s.vy = Math.sin(ang)*spd;
+        s.len = 100 + Math.random()*80;
+        s.a  = 1;
+        s.timer = 200 + Math.random()*300;
+      }
+    } else {
+      s.x += s.vx; s.y += s.vy;
+      s.a -= 0.022;
+      if (s.a <= 0 || s.x>W+200 || s.y>H+200) s.active = false;
+    }
+  });
+}
+
+function drawShoots() {
+  SHOOTS.filter(s=>s.active).forEach(s => {
+    const grad = ctx.createLinearGradient(
+      s.x - s.vx*s.len/8, s.y - s.vy*s.len/8,
+      s.x, s.y
+    );
+    grad.addColorStop(0, `rgba(255,255,255,0)`);
+    grad.addColorStop(1, `rgba(255,230,100,${s.a})`);
+    ctx.beginPath();
+    ctx.moveTo(s.x - s.vx*s.len/8, s.y - s.vy*s.len/8);
+    ctx.lineTo(s.x, s.y);
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  });
+}
+
+// ── Rainbow ──
+function drawRainbow(alpha) {
+  if (alpha <= 0) return;
+  const cx = W*0.5, cy = H*0.88;
+  const rainCols = [
+    [255, 60, 60],
+    [255,165, 30],
+    [255,230, 30],
+    [ 70,200, 70],
+    [ 50,130,255],
+    [170, 70,230],
+  ];
+  rainCols.forEach((c, i) => {
+    const r  = Math.min(W, H)*0.52 - i*14;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI*1.08, Math.PI*1.92, false);
+    ctx.strokeStyle = rgba(c, alpha*0.22);
+    ctx.lineWidth   = 13;
+    ctx.stroke();
+  });
+}
+
+// ── Balloons ──
+class Balloon {
+  constructor(delay) {
+    this.delay = delay;
+    this.reset(true);
+  }
+  reset(init=false) {
+    this.x     = 50 + Math.random()*(W-100);
+    this.y     = init ? H + Math.random()*H*1.2 : H + 80;
+    this.w     = 38 + Math.random()*26;
+    this.h     = this.w * 1.28;
+    this.speed = 0.7 + Math.random()*1.4;
+    this.sway  = 0.6 + Math.random()*1.2;
+    this.phase = Math.random()*Math.PI*2;
+    this.col   = rc();
+    this.alpha = 0.75 + Math.random()*0.2;
+    this.alive = false;
+  }
+  update(tick) {
+    if (tick < this.delay) return;
+    this.alive = true;
+    this.y -= this.speed;
+    this.x += Math.sin(tick*0.025 + this.phase) * this.sway;
+    if (this.y < -this.h - 80) this.reset();
+  }
+  draw() {
+    if (!this.alive) return;
+    const {x,y,w,h,col,alpha} = this;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // shadow
+    ctx.beginPath();
+    ctx.ellipse(x, y+h+4, w*0.38, 6, 0, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fill();
+
+    // body
+    ctx.beginPath();
+    ctx.ellipse(x, y+h/2, w/2, h/2, 0, 0, Math.PI*2);
+    ctx.fillStyle = rgba(col, 1);
+    ctx.fill();
+
+    // shine
+    ctx.beginPath();
+    ctx.ellipse(x - w*0.18, y + h*0.18, w*0.16, h*0.12, -Math.PI/6, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.fill();
+
+    // knot
+    ctx.beginPath();
+    ctx.arc(x, y+h, 4, 0, Math.PI*2);
+    ctx.fillStyle = rgba(col, 1);
+    ctx.fill();
+
+    // string
+    ctx.beginPath();
+    ctx.moveTo(x, y+h+4);
+    for(let i=0;i<28;i++) {
+      ctx.lineTo(x + Math.sin(i*0.6)*4, y+h+4+i);
+    }
+    ctx.strokeStyle = 'rgba(100,70,50,0.35)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.restore();
+  }
+}
+
+// ── Floating hearts ──
+class FHeart {
+  constructor(startY) {
+    this.reset(startY ?? Math.random()*H);
+  }
+  reset(startY) {
+    this.x     = 30 + Math.random()*(W-60);
+    this.y     = startY ?? H+30;
+    this.size  = 7 + Math.random()*14;
+    this.col   = rc();
+    this.speed = 0.4 + Math.random()*1.2;
+    this.alpha = 0.5 + Math.random()*0.45;
+    this.phase = Math.random()*Math.PI*2;
+  }
+  update(tick) {
+    this.y -= this.speed;
+    this.x += Math.sin(tick*0.03+this.phase)*0.9;
+    if (this.y < -30) this.reset();
+  }
+  draw() {
+    const {x, y, size, col, alpha} = this;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle   = rgba(col, 1);
+    // heart path
+    ctx.beginPath();
+    ctx.moveTo(x, y+size*0.35);
+    ctx.bezierCurveTo(x, y, x-size, y, x-size, y+size*0.4);
+    ctx.bezierCurveTo(x-size, y+size*0.75, x, y+size*1.1, x, y+size*1.3);
+    ctx.bezierCurveTo(x, y+size*1.1, x+size, y+size*0.75, x+size, y+size*0.4);
+    ctx.bezierCurveTo(x+size, y, x, y, x, y+size*0.35);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// ── Confetti ──
+class Confetti {
+  constructor() { this.reset(Math.random()*H); }
+  reset(startY) {
+    this.x     = Math.random()*W;
+    this.y     = startY ?? -15;
+    this.vx    = -1.2 + Math.random()*2.4;
+    this.vy    = 1.5 + Math.random()*3;
+    this.size  = 5 + Math.random()*9;
+    this.rot   = Math.random()*360;
+    this.rotV  = -4 + Math.random()*8;
+    this.col   = rc();
+    this.alpha = 0.7 + Math.random()*0.3;
+    this.shape = ['rect','circle','tri'][Math.floor(Math.random()*3)];
+    this.drift = Math.random()*Math.PI*2;
+  }
+  update(tick) {
+    this.y    += this.vy;
+    this.x    += this.vx + Math.sin(tick*0.04+this.drift)*0.7;
+    this.rot  += this.rotV;
+    if (this.y > H+20) this.reset();
+  }
+  draw() {
+    const {x,y,rot,size,col,alpha,shape} = this;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle   = rgba(col, 1);
+    ctx.translate(x,y);
+    ctx.rotate(rot*Math.PI/180);
+    if (shape==='rect') {
+      ctx.fillRect(-size/2, -size/4, size, size/2);
+    } else if (shape==='circle') {
+      ctx.beginPath();
+      ctx.arc(0,0,size/2.5,0,Math.PI*2);
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(0,-size/2);
+      ctx.lineTo(size/2, size/2);
+      ctx.lineTo(-size/2,size/2);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+// ── Particle bursts (click) ──
+const bursts = [];
+class BurstParticle {
+  constructor(x,y) {
+    const a = Math.random()*Math.PI*2;
+    const s = 3 + Math.random()*8;
+    this.x=x; this.y=y;
+    this.vx=Math.cos(a)*s; this.vy=Math.sin(a)*s;
+    this.col=rc();
+    this.life=1;
+    this.r = 4 + Math.random()*6;
+  }
+  update() {
+    this.x  += this.vx; this.y  += this.vy;
+    this.vy += 0.18;
+    this.vx *= 0.97;
+    this.life -= 0.025;
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.life;
+    ctx.fillStyle   = rgba(this.col, 1);
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r*this.life, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+// ── Build world ──
+const balloons  = Array.from({length:16}, (_,i) => new Balloon(i*20));
+const fhearts   = Array.from({length:20}, () => new FHeart());
+const confettis = Array.from({length:80}, () => new Confetti());
+
+// ── Click handlers ──
+function spawnBurst(x, y, n=24) {
+  for(let i=0;i<n;i++) bursts.push(new BurstParticle(x,y));
+  // DOM emoji pops
+  const EMOJIS = ['🎉','✨','⭐','💖','🎈','🌟','🎊'];
+  for(let i=0;i<6;i++) {
+    const el = document.createElement('div');
+    el.className = 'sparkle-dom';
+    el.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+    const angle = Math.random()*Math.PI*2;
+    const dist  = 60 + Math.random()*80;
+    el.style.left = x+'px';
+    el.style.top  = y+'px';
+    el.style.setProperty('--tx', Math.cos(angle)*dist+'px');
+    el.style.setProperty('--ty', (Math.sin(angle)*dist - 60)+'px');
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 1000);
+  }
+}
+
+document.addEventListener('click', e => {
+  spawnBurst(e.clientX, e.clientY, 28);
+});
+
+document.getElementById('cake').addEventListener('click', e => {
+  e.stopPropagation();
+  spawnBurst(e.clientX, e.clientY, 40);
+  // shake the card
+  const card = document.querySelector('.card');
+  card.style.animation = 'none';
+  card.offsetHeight; // reflow
+  card.style.animation = 'cardShake 0.5s ease';
+  setTimeout(()=>card.style.animation='', 600);
+});
+
+document.getElementById('wishBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  // Massive burst
+  for(let i=0;i<6;i++) {
+    setTimeout(()=>{
+      spawnBurst(
+        W/2 + (Math.random()-0.5)*200,
+        H/2 + (Math.random()-0.5)*200,
+        35
+      );
+    }, i*120);
+  }
+});
+
+// card shake keyframe (injected)
+const ks = document.createElement('style');
+ks.textContent = `@keyframes cardShake {
+  0%,100%{transform:rotate(0)}
+  20%{transform:rotate(-5deg) scale(1.04)}
+  40%{transform:rotate(5deg)  scale(1.04)}
+  60%{transform:rotate(-3deg)}
+  80%{transform:rotate(3deg)}
+}`;
+document.head.appendChild(ks);
+
+// ── Main render loop ──
+function draw() {
+  requestAnimationFrame(draw);
+  t++;
+
+  // 1. Background gradient
+  const gr = ctx.createLinearGradient(0, 0, 0, H);
+  gr.addColorStop(0,   '#FFF3E0');
+  gr.addColorStop(0.5, '#FFF8EE');
+  gr.addColorStop(1,   '#FFF0F8');
+  ctx.fillStyle = gr;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Stars
+  drawStars();
+
+  // 3. Shooting stars
+  updateShoots();
+  drawShoots();
+
+  // 4. Rainbow (fades in after t=150)
+  const rAlpha = Math.min(1, Math.max(0,(t-150)/80));
+  drawRainbow(rAlpha);
+
+  // 5. Balloons
+  balloons.forEach(b => { b.update(t); b.draw(); });
+
+  // 6. Hearts
+  if (t > 60) fhearts.forEach(h => { h.update(t); h.draw(); });
+
+  // 7. Confetti (starts later)
+  if (t > 90) confettis.forEach(c => { c.update(t); c.draw(); });
+
+  // 8. Click bursts
+  for (let i = bursts.length-1; i >= 0; i--) {
+    bursts[i].update();
+    bursts[i].draw();
+    if (bursts[i].life <= 0) bursts.splice(i,1);
+  }
+}
+
+draw();
+</script>
+</body>
+</html>
